@@ -32,12 +32,54 @@ export const HookScene: React.FC<{copy: Copy}> = ({copy}) => {
 };
 
 /** A caption over the real app recording. */
-export const PhoneScene: React.FC<{caption: Copy['play']; from: number; accent: string}> = ({caption, from, accent}) => (
+export const PhoneScene: React.FC<{caption: Copy['play']; from: number; accent: string; image?: string}> = ({
+  caption,
+  from,
+  accent,
+  image,
+}) => (
   <Backdrop accent={accent}>
-    <Phone from={from} accent={accent} top={caption.sub ? 470 : 430} />
+    <Phone from={from} accent={accent} top={caption.sub ? 470 : 430} image={image} />
     <Caption {...caption} accent={accent} top={96} />
   </Backdrop>
 );
+
+/** The three Mac windows stacking in, as they sit on a desktop. */
+export const MacScene: React.FC<{copy: Copy}> = ({copy}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const windows = [
+    {src: 'mac-library.jpg', w: 600, h: 600 * (640 / 780), left: 30, top: 560, delay: 6, rot: -3},
+    {src: 'mac-studio.jpg', w: 900, h: 900 * (740 / 1160), left: 90, top: 820, delay: 14, rot: 0},
+    {src: 'mac-player.jpg', w: 360, h: 360 * (700 / 430), left: 680, top: 1150, delay: 22, rot: 3},
+  ];
+  return (
+    <Backdrop accent={colors.delta}>
+      <Caption {...copy.mac} accent={colors.delta} top={120} />
+      {windows.map((win) => {
+        const p = spring({frame: frame - win.delay, fps, config: {damping: 16}});
+        const float = Math.sin((frame + win.delay * 4) / 28) * 6;
+        return (
+          <Img
+            key={win.src}
+            src={staticFile(win.src)}
+            style={{
+              position: 'absolute',
+              left: win.left,
+              top: win.top,
+              width: win.w,
+              height: win.h,
+              borderRadius: 22,
+              boxShadow: '0 40px 90px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.12)',
+              opacity: p,
+              transform: `translateY(${(1 - p) * 220 + float}px) rotate(${win.rot}deg) scale(${0.9 + 0.1 * p})`,
+            }}
+          />
+        );
+      })}
+    </Backdrop>
+  );
+};
 
 /** The five bands, delta to gamma, with a trace that speeds up as it climbs. */
 export const BandsScene: React.FC<{copy: Copy}> = ({copy}) => {

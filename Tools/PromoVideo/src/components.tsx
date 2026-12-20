@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Img,
   interpolate,
   OffthreadVideo,
   spring,
@@ -130,11 +131,12 @@ export const Caption: React.FC<{
 };
 
 /** iPhone-style frame playing a slice of the real device recording. */
-export const Phone: React.FC<{from: number; accent: string; top?: number; width?: number}> = ({
+export const Phone: React.FC<{from: number; accent: string; top?: number; width?: number; image?: string}> = ({
   from,
   accent,
   top = 430,
   width = 660,
+  image,
 }) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
@@ -160,12 +162,19 @@ export const Phone: React.FC<{from: number; accent: string; top?: number; width?
       }}
     >
       <div style={{width: '100%', height: '100%', borderRadius: 90, overflow: 'hidden', background: '#000'}}>
-        <OffthreadVideo
-          src={staticFile('app.mp4')}
-          trimBefore={Math.round(from * fps)}
-          muted
-          style={{width: '100%', height: '100%', objectFit: 'cover'}}
-        />
+        {image ? (
+          <Img
+            src={staticFile(image)}
+            style={{width: '100%', height: '100%', objectFit: 'cover'}}
+          />
+        ) : (
+          <OffthreadVideo
+            src={staticFile('app.mp4')}
+            trimBefore={Math.round(from * fps)}
+            muted
+            style={{width: '100%', height: '100%', objectFit: 'cover'}}
+          />
+        )}
       </div>
     </div>
   );

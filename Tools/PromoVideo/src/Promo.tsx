@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, staticFile} from 'remotion';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
 import {slide} from '@remotion/transitions/slide';
-import {BandsScene, CtaScene, HookScene, PhoneScene} from './scenes';
+import {BandsScene, CtaScene, HookScene, MacScene, PhoneScene} from './scenes';
 import {colors, copy, Lang} from './theme';
 
 const T = 12;
@@ -12,14 +12,16 @@ type Scene = {frames: number; render: (c: (typeof copy)['en']) => React.ReactNod
 
 /** Seconds into the device recording where each clip starts. */
 const scenes: Scene[] = [
-  {frames: 100, render: (c) => <HookScene copy={c} />},
-  {frames: 120, render: (c) => <PhoneScene caption={c.play} from={46} accent={colors.alpha} />},
-  {frames: 96, render: (c) => <PhoneScene caption={c.library} from={17} accent={colors.delta} />, enter: 'slide'},
-  {frames: 120, render: (c) => <PhoneScene caption={c.studio} from={36} accent={colors.alpha} />, enter: 'slide'},
-  {frames: 84, render: (c) => <BandsScene copy={c} />},
-  {frames: 105, render: (c) => <PhoneScene caption={c.lock} from={84} accent={colors.theta} />},
-  {frames: 84, render: (c) => <PhoneScene caption={c.export} from={62} accent={colors.theta} />, enter: 'slide'},
-  {frames: 125, render: (c) => <CtaScene copy={c} />},
+  {frames: 120, render: (c) => <HookScene copy={c} />},
+  {frames: 150, render: (c) => <PhoneScene caption={c.play} from={46} accent={colors.alpha} />},
+  {frames: 120, render: (c) => <PhoneScene caption={c.library} from={17} accent={colors.delta} />, enter: 'slide'},
+  {frames: 150, render: (c) => <PhoneScene caption={c.studio} from={36} accent={colors.alpha} />, enter: 'slide'},
+  {frames: 135, render: (c) => <PhoneScene caption={c.curves} from={0} image="curves.png" accent={colors.theta} />, enter: 'slide'},
+  {frames: 110, render: (c) => <BandsScene copy={c} />},
+  {frames: 135, render: (c) => <PhoneScene caption={c.lock} from={84} accent={colors.theta} />},
+  {frames: 105, render: (c) => <PhoneScene caption={c.export} from={62} accent={colors.theta} />, enter: 'slide'},
+  {frames: 135, render: (c) => <MacScene copy={c} />},
+  {frames: 150, render: (c) => <CtaScene copy={c} />},
 ];
 
 export const PROMO_FRAMES = scenes.reduce((sum, s) => sum + s.frames, 0) - T * (scenes.length - 1);

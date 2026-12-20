@@ -33,9 +33,11 @@ export type Copy = {
   play: Caption;
   library: Caption;
   studio: Caption;
+  curves: Caption;
   bands: Caption;
   lock: Caption;
   export: Caption;
+  mac: Caption;
   cta: {subtitle: string; store: string; footer: string};
 };
 
@@ -49,9 +51,11 @@ export const copy: Record<Lang, Copy> = {
       title: 'Design your\nown session',
       sub: 'Up to 10 voices · binaural, monaural, isochronic',
     },
+    curves: {kicker: 'CURVES', title: 'Shape every parameter\nover time', sub: 'Beat, carrier and volume automation'},
     bands: {kicker: 'LIVE', title: 'See every brainwave\nband as it plays'},
     lock: {kicker: 'LOCK SCREEN', title: 'Your session,\nright on the Lock Screen'},
     export: {kicker: 'EXPORT', title: 'Take it anywhere:\nWAV and M4A'},
+    mac: {kicker: 'MAC', title: 'Also on your Mac', sub: 'Player, Library and Studio windows, plus a menu bar player'},
     cta: {
       subtitle: 'Brainwave Studio',
       store: 'Available on the App Store',
@@ -67,9 +71,11 @@ export const copy: Record<Lang, Copy> = {
       title: 'Создай свою\nсессию',
       sub: 'До 10 голосов · бинауральные, монауральные, изохронные',
     },
+    curves: {kicker: 'КРИВЫЕ', title: 'Меняй любой параметр\nво времени', sub: 'Автоматизация биений, несущей и громкости'},
     bands: {kicker: 'В РЕАЛЬНОМ ВРЕМЕНИ', title: 'Видно каждый\nдиапазон волн'},
     lock: {kicker: 'ЭКРАН БЛОКИРОВКИ', title: 'Сессия прямо\nна экране блокировки'},
     export: {kicker: 'ЭКСПОРТ', title: 'Слушай где угодно:\nWAV и M4A'},
+    mac: {kicker: 'MAC', title: 'И на твоём Mac', sub: 'Окна плеера, библиотеки и студии и плеер в строке меню'},
     cta: {
       subtitle: 'Brainwave Studio',
       store: 'Доступно в App Store',
