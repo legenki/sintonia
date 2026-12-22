@@ -1,9 +1,9 @@
 import Foundation
 import SynthCore
 
-/// Catalog of Sintonia's 18 original built-in 30–45 minute entrainment presets.
+/// Catalog of Sintonia's 19 original built-in 30–45 minute presets.
 public enum PresetCatalog {
-    /// Deterministic, immutable list of 18 built-in entrainment programs matching Spec Section 6.
+    /// Deterministic, immutable list of built-in programs: 18 from Spec Section 6 plus one plain-noise session.
     public static let builtInPresets: [Preset] = [
         deepFocus(),
         gammaPeakFlow(),
@@ -15,7 +15,8 @@ public enum PresetCatalog {
         deepSleepDescent(),
         powerNap30(),
         lucidDreamGateway(),
-        insomniaDrift(),
+        nightDrift(),
+        softPinkNoise(),
         zenThetaStillness(),
         schumannEarth(),
         deepBreathSync(),
@@ -611,10 +612,10 @@ public enum PresetCatalog {
         )
     }
 
-    private static func insomniaDrift() -> Preset {
+    private static func nightDrift() -> Preset {
         makePreset(
             index: 11,
-            name: "Insomnia Drift",
+            name: "Night Drift",
             category: .sleep,
             summary: "45-minute deep Delta 2.5 -> 1.2 Hz drift with deep brown noise and 5-minute gradual fade-out.",
             durationSec: 2700,
@@ -651,6 +652,42 @@ public enum PresetCatalog {
                     volume: curve([(0, 0.35), (2400, 0.30), (2700, 0.0)])
                 ),
             ]
+        )
+    }
+
+    /// Plain steady noise for speaker playback: no tones, no beats, no pulsing.
+    /// Presets need at least one voice, so it carries a single disabled voice that never sounds.
+    private static func softPinkNoise() -> Preset {
+        var silentVoice = makeVoice(
+            presetIndex: 19,
+            voiceIndex: 1,
+            name: "Optional Tone",
+            mode: .monaural,
+            waveform: .sine,
+            carrier: constant(110),
+            beat: constant(2.0),
+            volume: constant(0.3)
+        )
+        silentVoice.isEnabled = false
+
+        return makePreset(
+            index: 19,
+            name: "Soft Pink Noise",
+            category: .sleep,
+            summary: "45 minutes of steady pink noise for a speaker, with no tones or beats and a gentle 2-minute fade-out.",
+            durationSec: 2700,
+            masterGain: 0.78,
+            fadeInSec: 30,
+            fadeOutSec: 120,
+            noise: NoiseLayer(
+                isEnabled: true,
+                volumeCurve: constant(0.4),
+                smoothnessCurve: constant(0.5),
+                pulseEnabled: false,
+                pulseDepth: 0.0,
+                pulseSourceVoiceIndex: nil
+            ),
+            voices: [silentVoice]
         )
     }
 

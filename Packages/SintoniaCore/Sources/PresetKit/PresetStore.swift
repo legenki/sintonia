@@ -24,7 +24,7 @@ public final class PresetStore: @unchecked Sendable {
         self.customFileURLsByID = loaded.fileURLs
     }
 
-    /// Returns all 18 built-in presets followed by deterministically sorted custom presets.
+    /// Returns all built-in presets followed by deterministically sorted custom presets.
     public func allPresets() -> [Preset] {
         let custom = lock.withLock {
             customPresetsByID.values.sorted { lhs, rhs in

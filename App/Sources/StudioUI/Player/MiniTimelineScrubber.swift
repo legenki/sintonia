@@ -100,7 +100,7 @@ public struct MiniTimelineScrubber: View {
 
                 Spacer(minLength: 4)
 
-                Text(verbatim: StudioTheme.formatFrequency(displayedBeatHz))
+                Text(verbatim: StudioTheme.formatBeat(displayedBeatHz))
                     .font(.caption2.weight(.medium).monospacedDigit())
                     .foregroundStyle(StudioTheme.mutedText)
 
@@ -140,7 +140,7 @@ public struct MiniTimelineScrubber: View {
 
     private func scrubPreviewPill(width: CGFloat) -> some View {
         let clampedX = min(max(36, CGFloat(progress) * width), max(36, width - 36))
-        return Text(verbatim: "\(StudioTheme.formatTime(displayedTime)) • \(StudioTheme.formatFrequency(displayedBeatHz))")
+        return Text(verbatim: "\(StudioTheme.formatTime(displayedTime)) • \(StudioTheme.formatBeat(displayedBeatHz))")
             .font(.caption2.weight(.semibold).monospacedDigit())
             .foregroundStyle(StudioTheme.primaryText)
             .padding(.horizontal, 8)
@@ -322,7 +322,7 @@ public struct MiniTimelineScrubber: View {
     private var accessibilityValueText: String {
         let elapsed = StudioTheme.formatTime(displayedTime)
         let remaining = StudioTheme.formatTime(max(0.0, effectiveDuration - displayedTime))
-        return "\(elapsed), -\(remaining), \(StudioTheme.formatFrequency(displayedBeatHz))"
+        return "\(elapsed), -\(remaining), \(StudioTheme.formatBeat(displayedBeatHz))"
     }
 
     private static func buildSamples(for preset: Preset) -> [SparklineSample] {

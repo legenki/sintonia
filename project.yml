@@ -94,8 +94,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.legenki.sintonia
         DEVELOPMENT_TEAM: Y6A9LRQDH7
         CODE_SIGN_STYLE: Automatic
-        MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: "3"
+        MARKETING_VERSION: "1.0.1"
+        CURRENT_PROJECT_VERSION: "4"
         IPHONEOS_DEPLOYMENT_TARGET: "27.2"
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: NO
@@ -214,8 +214,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.legenki.sintonia # Universal Purchase: same ID as iOS
         DEVELOPMENT_TEAM: Y6A9LRQDH7
         CODE_SIGN_STYLE: Automatic
-        MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: "3"
+        MARKETING_VERSION: "1.0.1"
+        CURRENT_PROJECT_VERSION: "4"
         MACOSX_DEPLOYMENT_TARGET: "27.2"
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: App/Mac/Info.plist

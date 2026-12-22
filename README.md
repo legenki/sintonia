@@ -29,7 +29,7 @@
 - Every edit is heard instantly while playback continues. Edits to built-in presets are saved as copies.
 
 **Library and files**
-- 18 built-in presets: Focus (4), Relax (3), Sleep (4), Meditation (3), Study (2) and Creative (2).
+- 19 built-in presets: Focus (4), Relax (3), Sleep (5), Meditation (3), Study (2) and Creative (2).
 - Imports classic **BrainWave Generator `.bwg`** files, both text and legacy binary. Imports are sanitized and come with a warnings report.
 - Native **`.sintonia`** preset documents (versioned JSON), shared through the share sheet or Files. Legacy `.waveforge` files still import.
 - Offline export to **WAV** (48 kHz, 24-bit) or **M4A** (AAC, 256 kbps), rendered faster than real time.

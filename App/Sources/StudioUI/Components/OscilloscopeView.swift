@@ -252,19 +252,21 @@ public struct OscilloscopeView: View {
             Spacer(minLength: 28)
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(StudioTheme.formatFrequencyNumber(dominantBeatHz))
+                Text(verbatim: dominantBeatHz > 0.0 ? StudioTheme.formatFrequencyNumber(dominantBeatHz) : "—")
                     .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(StudioTheme.primaryText)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .shadow(color: dominantBand.accentColor.opacity(0.55), radius: 10)
 
-                Text(verbatim: "Hz")
-                    .font(.title3.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(dominantBand.accentColor)
+                if dominantBeatHz > 0.0 {
+                    Text(verbatim: "Hz")
+                        .font(.title3.weight(.semibold).monospacedDigit())
+                        .foregroundStyle(dominantBand.accentColor)
+                }
             }
 
-            BrainwaveBandBadge(band: dominantBand, beatHz: nil, compact: false)
+            BrainwaveBandBadge(band: dominantBand, beatHz: dominantBeatHz > 0.0 ? nil : 0.0, compact: false)
 
             HStack(spacing: 8) {
                 Text("Active Voices")
@@ -769,7 +771,7 @@ public struct OscilloscopeView: View {
     }
 
     private var accessibilityDescription: String {
-        "\(displayMode.localizedTitle), \(dominantBand.localizedTitle), \(StudioTheme.formatFrequency(dominantBeatHz)), \(clampedVoiceCount)/\(SynthSnapshot.maxVoices)"
+        "\(displayMode.localizedTitle), \(StudioTheme.formatBandAndBeat(dominantBand, beatHz: dominantBeatHz, separator: ", ")), \(clampedVoiceCount)/\(SynthSnapshot.maxVoices)"
     }
 }
 

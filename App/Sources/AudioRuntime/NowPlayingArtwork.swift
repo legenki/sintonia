@@ -11,10 +11,10 @@ import AppKit
 @MainActor
 enum NowPlayingArtwork {
     private static let pointSize: CGFloat = 512
-    private static var cache: [BrainwaveBand: MPMediaItemArtwork] = [:]
+    private static var cache: [BrainwaveBand?: MPMediaItemArtwork] = [:]
 
-    /// Returns cached artwork for `band`, rendering it on first use.
-    static func artwork(for band: BrainwaveBand) -> MPMediaItemArtwork? {
+    /// Returns cached artwork for `band` (`nil` for sessions without a beat), rendering it on first use.
+    static func artwork(for band: BrainwaveBand?) -> MPMediaItemArtwork? {
         if let cached = cache[band] {
             return cached
         }
@@ -67,9 +67,9 @@ private final class ArtworkImageBox: @unchecked Sendable {
 
 /// Square artwork: band-tinted glow, a brainwave trace whose density follows the band, and the band letter.
 struct NowPlayingArtworkView: View {
-    let band: BrainwaveBand
+    let band: BrainwaveBand?
 
-    private var accent: Color { band.accentColor }
+    private var accent: Color { (band ?? .delta).accentColor }
 
     /// Visible cycles of the trace: slow delta waves look long and calm, gamma looks dense.
     private var cycles: Double {
@@ -79,6 +79,7 @@ struct NowPlayingArtworkView: View {
         case .alpha: return 4
         case .beta: return 6.5
         case .gamma: return 10
+        case nil: return 3
         }
     }
 
@@ -102,7 +103,7 @@ struct NowPlayingArtworkView: View {
                         .offset(y: -side * 0.08)
                 }
 
-                Text(verbatim: NowPlayingArtwork.glyph(for: band))
+                Text(verbatim: band.map(NowPlayingArtwork.glyph(for:)) ?? "∿")
                     .font(.system(size: side * 0.36, weight: .light, design: .serif))
                     .foregroundStyle(.white.opacity(0.94))
                     .shadow(color: accent.opacity(0.9), radius: side * 0.05)
@@ -114,17 +115,19 @@ struct NowPlayingArtworkView: View {
                 trace(side: side)
                     .stroke(accent, style: StrokeStyle(lineWidth: side * 0.008, lineCap: .round))
 
-                VStack(spacing: side * 0.012) {
-                    Spacer()
-                    Text(verbatim: band.localizedTitle.uppercased())
-                        .font(.system(size: side * 0.06, weight: .semibold))
-                        .tracking(side * 0.012)
-                        .foregroundStyle(accent)
-                    Text(verbatim: band.frequencyRangeLabel)
-                        .font(.system(size: side * 0.038, weight: .medium).monospacedDigit())
-                        .foregroundStyle(.white.opacity(0.55))
+                if let band {
+                    VStack(spacing: side * 0.012) {
+                        Spacer()
+                        Text(verbatim: band.localizedTitle.uppercased())
+                            .font(.system(size: side * 0.06, weight: .semibold))
+                            .tracking(side * 0.012)
+                            .foregroundStyle(accent)
+                        Text(verbatim: band.frequencyRangeLabel)
+                            .font(.system(size: side * 0.038, weight: .medium).monospacedDigit())
+                            .foregroundStyle(.white.opacity(0.55))
+                    }
+                    .padding(.bottom, side * 0.07)
                 }
-                .padding(.bottom, side * 0.07)
             }
             .frame(width: side, height: side)
         }

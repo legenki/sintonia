@@ -757,10 +757,11 @@ public final class AudioEngineController {
     private func refreshDominantState(using snapshot: SynthSnapshot? = nil) {
         let nextBeat = snapshot?.dominantBeatHz(at: currentTime) ?? renderer.dominantBeatHz(at: currentTime)
         let nextBand = BrainwaveBand.from(frequencyHz: nextBeat)
+        let beatPresenceChanged = (dominantBeatHz > 0.0) != (nextBeat > 0.0)
         if nextBeat.isFinite, abs(dominantBeatHz - nextBeat) > 1e-4 {
             dominantBeatHz = nextBeat
         }
-        if dominantBand != nextBand {
+        if dominantBand != nextBand || beatPresenceChanged {
             dominantBand = nextBand
             // A band change swaps the Lock Screen artwork right away instead of waiting for the next refresh.
             updateNowPlayingInfo(force: true)
@@ -852,7 +853,9 @@ public final class AudioEngineController {
 
         let categoryLabel = localizedCategoryTitle(currentPreset.category)
         // The subtitle line shows the live band and beat, e.g. "θ Theta · 5.8 Hz · Sintonia".
-        let bandLine = "\(NowPlayingArtwork.glyph(for: dominantBand)) \(dominantBand.localizedTitle) · \(StudioTheme.formatFrequency(dominantBeatHz)) · Sintonia"
+        // A plain-noise session has no beat, so it shows neither a band nor a frequency.
+        let audibleBand = dominantBeatHz > 0.0 ? dominantBand : nil
+        let bandLine = audibleBand == nil ? "Sintonia" : "\(NowPlayingArtwork.glyph(for: dominantBand)) \(dominantBand.localizedTitle) · \(StudioTheme.formatFrequency(dominantBeatHz)) · Sintonia"
         var info: [String: Any] = [
             MPMediaItemPropertyTitle: currentPreset.name,
             MPMediaItemPropertyArtist: bandLine,
@@ -862,7 +865,7 @@ public final class AudioEngineController {
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
             MPNowPlayingInfoPropertyDefaultPlaybackRate: 1.0,
         ]
-        if let artwork = NowPlayingArtwork.artwork(for: dominantBand) {
+        if let artwork = NowPlayingArtwork.artwork(for: audibleBand) {
             info[MPMediaItemPropertyArtwork] = artwork
         }
         let nowPlayingCenter = MPNowPlayingInfoCenter.default()

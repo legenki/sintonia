@@ -43,7 +43,7 @@ struct SintoniaMacApp: App {
             HStack(spacing: 4) {
                 Image(systemName: "waveform.path.ecg")
                 if coordinator.engine.isPlaying {
-                    Text(verbatim: StudioTheme.formatFrequency(coordinator.engine.dominantBeatHz))
+                    Text(verbatim: StudioTheme.formatBeat(coordinator.engine.dominantBeatHz))
                         .font(.caption.monospacedDigit())
                 }
             }

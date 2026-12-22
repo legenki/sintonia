@@ -9,7 +9,7 @@ Sintonia is a brainwave entrainment studio. It synthesizes binaural, monaural an
 3. HOW TO REVIEW
 No login, setup or sample files are needed.
 a) Launch the app and tap Play. The default "Deep Focus" preset starts, the oscilloscope animates and the current brainwave band is shown. Headphones are recommended for binaural presets, but the speaker works too.
-b) Tap the library icon (top left) to browse the 18 built-in presets by category. Tap one to load it.
+b) Tap the library icon (top left) to browse the 19 built-in presets by category. Tap one to load it.
 c) Tap the sliders icon to open Studio. Edit voices (type, waveform, carrier, beat, volume) and noise. Changes are heard instantly.
 d) In Studio, open a curve to edit beat, carrier or volume automation over time.
 e) Use the share icon to export the session as WAV or M4A.

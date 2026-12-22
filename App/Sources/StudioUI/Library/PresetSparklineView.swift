@@ -81,8 +81,9 @@ public struct PresetSparklineSummary: Equatable, Sendable {
 
         let hasSolo = capped.contains { $0.isEnabled && $0.isSolo }
         let audible = capped.filter { $0.isEnabled && !$0.isMuted && (!hasSolo || $0.isSolo) }
-        let enabled = capped.filter(\.isEnabled)
-        let candidates = !audible.isEmpty ? audible : (!enabled.isEmpty ? enabled : capped)
+        let candidates = !audible.isEmpty ? audible : capped.filter(\.isEnabled)
+        // Every voice switched off: a plain-noise session with no beat to plot.
+        guard !candidates.isEmpty else { return nil }
 
         let probeFractions = [0.0, 0.25, 0.5, 0.75, 1.0]
         var bestVoice = candidates[0]
@@ -151,7 +152,7 @@ public struct PresetSparklineView: View {
             let maxText = StudioTheme.formatFrequency(summary.maxBeatHz)
             return "\(band.localizedTitle), \(minText)–\(maxText)"
         }
-        return "\(band.localizedTitle), \(StudioTheme.formatFrequency(summary.dominantBeatHz))"
+        return StudioTheme.formatBandAndBeat(band, beatHz: summary.dominantBeatHz, separator: ", ")
     }
 
     private func drawContour(in context: inout GraphicsContext, size: CGSize) {

@@ -230,6 +230,16 @@ public enum StudioTheme: Sendable {
         "\(formatFrequencyNumber(hz)) Hz"
     }
 
+    /// Formats a live beat frequency, or "No beat" when no voice is audible (0 Hz).
+    public static func formatBeat(_ hz: Double) -> String {
+        hz > 0.0 ? formatFrequency(hz) : String(localized: "No beat")
+    }
+
+    /// Band name plus beat, or just "No beat" when no voice is audible.
+    static func formatBandAndBeat(_ band: BrainwaveBand, beatHz: Double, separator: String) -> String {
+        beatHz > 0.0 ? "\(band.localizedTitle)\(separator)\(formatFrequency(beatHz))" : formatBeat(beatHz)
+    }
+
     /// Formats a linear gain multiplier as dB (e.g., `"0.0 dB"`, `"-6.0 dB"`, `"-∞ dB"`).
     public static func formatDecibels(linearGain: Double) -> String {
         guard linearGain.isFinite, linearGain > 0.0001 else {
@@ -329,7 +339,7 @@ public struct BrainwaveBandBadge: View {
                 .shadow(color: band.accentColor.opacity(0.85), radius: 4)
 
             if let beatHz {
-                Text(verbatim: "\(band.localizedTitle) • \(StudioTheme.formatFrequency(beatHz))")
+                Text(verbatim: StudioTheme.formatBandAndBeat(band, beatHz: beatHz, separator: " • "))
                     .font((compact ? Font.caption2 : Font.caption).weight(.semibold).monospacedDigit())
                     .foregroundStyle(StudioTheme.primaryText)
             } else {
@@ -356,7 +366,7 @@ public struct BrainwaveBandBadge: View {
 
     private var accessibilityText: String {
         if let beatHz {
-            return "\(band.localizedTitle), \(StudioTheme.formatFrequency(beatHz))"
+            return StudioTheme.formatBandAndBeat(band, beatHz: beatHz, separator: ", ")
         }
         return "\(band.localizedTitle), \(band.frequencyRangeLabel)"
     }

@@ -873,7 +873,8 @@ private struct PresetLibraryCard<MenuItems: View>: View {
                         .font(.caption2)
                         .foregroundStyle(StudioTheme.mutedText)
 
-                    Text("\(preset.voices.count) Voices")
+                    // A plain-noise session keeps one disabled voice, so a voice count would mislead.
+                    Text(preset.voices.contains(where: \.isEnabled) ? "\(preset.voices.count) Voices" : "Noise")
                         .font(.caption2.weight(.medium).monospacedDigit())
                         .foregroundStyle(StudioTheme.mutedText)
                 }

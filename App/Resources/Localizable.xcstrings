@@ -114,6 +114,23 @@
         }
       }
     },
+    "45 minutes of steady pink noise for a speaker, with no tones or beats and a gentle 2-minute fade-out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 minutes of steady pink noise for a speaker, with no tones or beats and a gentle 2-minute fade-out."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 минут ровного розового шума для колонки: без тонов и биений, с мягким 2-минутным затуханием."
+          }
+        }
+      }
+    },
     "45-minute deep Delta 2.5 -> 1.2 Hz drift with deep brown noise and 5-minute gradual fade-out.": {
       "extractionState": "manual",
       "localizations": {
@@ -2122,6 +2139,22 @@
         }
       }
     },
+    "No beat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No beat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без биений"
+          }
+        }
+      }
+    },
     "Noise": {
       "localizations": {
         "en": {
@@ -3960,13 +3993,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sintonia is a general-purpose acoustic synthesizer intended solely for relaxation, focus, and personal listening comfort. It is not a medical device and is not intended to diagnose, treat, cure, or prevent any disease or health condition. Consult a physician before use if you are prone to seizures, epilepsy, or have a cardiac pacemaker or other implanted medical device. Keep headphone volume at a safe, comfortable level and avoid using relaxation sessions while driving or operating machinery."
+            "value": "Sintonia is a general-purpose acoustic synthesizer intended solely for relaxation, focus, and personal listening comfort. It is not a medical device and is not intended to diagnose, treat, cure, or prevent any disease or health condition. Consult a physician before use if you are prone to seizures, epilepsy, or have a cardiac pacemaker or other implanted medical device. Keep headphone volume at a safe, comfortable level and avoid using relaxation sessions while driving or operating machinery. For children, play sound through a speaker placed at least 2 m (about 7 ft) from the bed at a quiet-conversation level (about 50 dB at the child's head), never through headphones, and do not use binaural sessions. For infants, ask a pediatrician first."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sintonia — это акустический синтезатор общего назначения, предназначенный исключительно для релаксации, концентрации и личного комфорта. Приложение не является медицинским изделием и не предназначено для диагностики, лечения или профилактики каких-либо заболеваний. Проконсультируйтесь с врачом перед использованием при склонности к судорогам, эпилепсии или при наличии кардиостимулятора и других имплантируемых медицинских устройств. Поддерживайте безопасную комфортную громкость в наушниках и не используйте сессии релаксации за рулём или при работе с механизмами."
+            "value": "Sintonia — это акустический синтезатор общего назначения, предназначенный исключительно для релаксации, концентрации и личного комфорта. Приложение не является медицинским изделием и не предназначено для диагностики, лечения или профилактики каких-либо заболеваний. Проконсультируйтесь с врачом перед использованием при склонности к судорогам, эпилепсии или при наличии кардиостимулятора и других имплантируемых медицинских устройств. Поддерживайте безопасную комфортную громкость в наушниках и не используйте сессии релаксации за рулём или при работе с механизмами. Для детей включайте звук через колонку не ближе 2 м от кровати, на громкости тихого разговора (около 50 дБ у головы ребёнка), никогда через наушники, и не используйте бинауральные сессии. Для младенцев сначала проконсультируйтесь с педиатром."
           }
         }
       }

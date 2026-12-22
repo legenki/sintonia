@@ -5,9 +5,9 @@ import Testing
 
 @Suite("Catalog, BWGImporter, and PresetStore")
 struct CatalogImporterStoreTests {
-    @Test func allEighteenBuiltInPresetsValidateCompileAndRenderFiniteAudio() {
+    @Test func allBuiltInPresetsValidateCompileAndRenderFiniteAudio() {
         let presets = PresetCatalog.builtInPresets
-        #expect(presets.count == 18)
+        #expect(presets.count == 19)
         for preset in presets {
             #expect(preset.isBuiltIn)
             #expect((1800...2700).contains(preset.durationSec))
@@ -37,7 +37,7 @@ struct CatalogImporterStoreTests {
         let presets = PresetCatalog.builtInPresets
         let secondRead = PresetCatalog.builtInPresets
         #expect(presets.map(\.id) == secondRead.map(\.id))
-        #expect(Set(presets.map(\.id)).count == 18)
+        #expect(Set(presets.map(\.id)).count == 19)
 
         let allVoiceIDs = presets.flatMap { $0.voices.map(\.id) }
         #expect(Set(allVoiceIDs).count == allVoiceIDs.count)
@@ -78,9 +78,32 @@ struct CatalogImporterStoreTests {
         #expect(reading?.voices[0].mode == .isochronic)
         #expect(reading?.recommendedOutput == .any)
 
-        let insomnia = presets.first(where: { $0.name == "Insomnia Drift" })
-        #expect(insomnia?.category == .sleep)
-        #expect(insomnia?.durationSec == 2700)
+        let nightDrift = presets.first(where: { $0.name == "Night Drift" })
+        #expect(nightDrift?.category == .sleep)
+        #expect(nightDrift?.durationSec == 2700)
+    }
+
+    @Test func softPinkNoiseIsSpeakerFriendlyAndCarriesNoBeat() throws {
+        let preset = try #require(PresetCatalog.builtInPresets.first { $0.name == "Soft Pink Noise" })
+        #expect(preset.category == .sleep)
+        #expect(preset.recommendedOutput == .any)
+        #expect(preset.noise.isEnabled && !preset.noise.pulseEnabled)
+        #expect(preset.voices.allSatisfy { !$0.isEnabled })
+
+        let snapshot = SnapshotCompiler.compile(preset)
+        #expect(snapshot.dominantBeatHz(at: 600) == 0.0)
+
+        let renderer = SynthRenderer(sampleRate: 48_000, snapshot: snapshot)
+        renderer.seek(to: 600)
+        renderer.setPlaying(true)
+        var l = [Float](repeating: 0, count: 48_000)
+        var r = l
+        l.withUnsafeMutableBufferPointer { lPtr in
+            r.withUnsafeMutableBufferPointer { rPtr in
+                renderer.render(intoLeft: lPtr.baseAddress!, intoRight: rPtr.baseAddress!, frameCount: 48_000)
+            }
+        }
+        #expect(l.contains { abs($0) > 0.001 })
     }
 
     @Test func bwgImporterParsesValidPresetFixture() throws {
@@ -248,7 +271,7 @@ struct CatalogImporterStoreTests {
         #expect(saved.id != builtIn.id)
 
         let all = store.allPresets()
-        #expect(all.count == 19)
+        #expect(all.count == 20)
         #expect(all.first(where: { $0.id == builtIn.id })?.name == PresetCatalog.builtInPresets[0].name)
     }
 
@@ -261,7 +284,7 @@ struct CatalogImporterStoreTests {
         try Data("not valid json".utf8).write(to: corruptURL)
 
         let store = PresetStore(storageDirectory: dir)
-        #expect(store.allPresets().count == 18)
+        #expect(store.allPresets().count == 19)
 
         let imported = try BWGImporter.importPreset(
             from: Data(
@@ -278,7 +301,7 @@ struct CatalogImporterStoreTests {
         ).preset
 
         try store.saveCustom(imported)
-        #expect(store.allPresets().count == 19)
+        #expect(store.allPresets().count == 20)
 
         var updated = imported
         updated.name = "Evening Custom Revised"
@@ -287,13 +310,13 @@ struct CatalogImporterStoreTests {
         #expect(editedSaved.name == "Evening Custom Revised")
 
         let reloaded = PresetStore(storageDirectory: dir)
-        #expect(reloaded.allPresets().count == 19)
+        #expect(reloaded.allPresets().count == 20)
         #expect(reloaded.allPresets().first(where: { $0.id == imported.id })?.name == "Evening Custom Revised")
 
         try reloaded.deleteCustom(id: imported.id)
-        #expect(reloaded.allPresets().count == 18)
+        #expect(reloaded.allPresets().count == 19)
         let reloadedAfterDelete = PresetStore(storageDirectory: dir)
-        #expect(reloadedAfterDelete.allPresets().count == 18)
+        #expect(reloadedAfterDelete.allPresets().count == 19)
 
         let builtInID = PresetCatalog.builtInPresets[0].id
         #expect(throws: PresetStoreError.cannotModifyBuiltIn) {
@@ -400,15 +423,15 @@ struct CatalogImporterStoreTests {
         try PresetCodec.encode(custom).write(to: externalURL)
 
         let store = PresetStore(storageDirectory: dir)
-        #expect(store.allPresets().count == 19)
+        #expect(store.allPresets().count == 20)
         #expect(store.allPresets().contains(where: { $0.id == custom.id }))
 
         try store.deleteCustom(id: custom.id)
-        #expect(store.allPresets().count == 18)
+        #expect(store.allPresets().count == 19)
         #expect(!FileManager.default.fileExists(atPath: externalURL.path))
 
         let reloaded = PresetStore(storageDirectory: dir)
-        #expect(reloaded.allPresets().count == 18)
+        #expect(reloaded.allPresets().count == 19)
     }
 
     @Test func bwgImporterAndValidatorEnforceFileSizeAndCurvePointLimits() throws {
@@ -434,7 +457,7 @@ struct CatalogImporterStoreTests {
         try oversizedData.write(to: oversizedURL)
 
         let store = PresetStore(storageDirectory: dir)
-        #expect(store.allPresets().count == 18)
+        #expect(store.allPresets().count == 19)
     }
 
     @Test func rendererKeepsEveryValidCurvePointLosslessly() {

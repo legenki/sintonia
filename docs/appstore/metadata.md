@@ -6,7 +6,7 @@ Copy these fields into App Store Connect. Character limits are checked by `docs/
 |---|---|
 | Bundle ID (iOS, iPadOS and macOS, Universal Purchase) | `com.legenki.sintonia` |
 | SKU | `sintonia` |
-| Version / build | 1.0.0 (1) |
+| Version / build | 1.0.1 (4) |
 | Primary category | Health & Fitness |
 | Secondary category | Music |
 | Privacy Policy URL | https://github.com/legenki/sintonia/blob/main/PRIVACY.md |
@@ -57,7 +57,7 @@ binaural,beats,isochronic,brainwave,tones,focus,meditation,sleep,noise,theta,alp
 Sintonia is a brainwave entrainment studio for iPhone, iPad and Mac. It generates binaural, monaural and isochronic tones with stereo colored noise in real time, and lets you design how every parameter evolves across a session.
 
 PLAY
-• 18 built-in sessions for Focus, Relax, Sleep, Meditation, Study and Creative work, 30 to 45 minutes long.
+• 19 built-in sessions for Focus, Relax, Sleep, Meditation, Study and Creative work, 30 to 45 minutes long.
 • A live stereo oscilloscope shows exactly what you hear, along with the current brainwave band (delta, theta, alpha, beta, gamma) and beat frequency.
 • Smart controls for master, tones, noise and noise color. Skip ±30 seconds.
 • Lock Screen, Control Center and background playback.
@@ -86,9 +86,11 @@ A NOTE ON USE
 Sintonia is an audio tool for relaxation, focus and experimentation. It is not a medical device and does not diagnose, treat or cure any condition. If you have epilepsy or a history of seizures, talk to a doctor before using rhythmic audio. Do not use it while driving or operating machinery.
 ```
 
-**What's New** (version 1.0.0)
+**What's New** (version 1.0.1)
 ```
-First release of Sintonia.
+• New sleep session: Soft Pink Noise. 45 minutes of steady noise for a speaker, with no tones or beats.
+• The safety note in About now covers listening around children.
+• Insomnia Drift is now called Night Drift.
 ```
 
 ---
@@ -120,7 +122,7 @@ Sintonia
 Sintonia — студия синхронизации мозговых ритмов для iPhone, iPad и Mac. Приложение в реальном времени генерирует бинауральные, монауральные и изохронные тоны со стереофоническим цветным шумом и позволяет задать, как меняется каждый параметр на протяжении сессии.
 
 СЛУШАЙТЕ
-• 18 встроенных сессий для фокуса, отдыха, сна, медитации, учёбы и творчества, от 30 до 45 минут.
+• 19 встроенных сессий для фокуса, отдыха, сна, медитации, учёбы и творчества, от 30 до 45 минут.
 • Живой стереоосциллограф показывает ровно то, что вы слышите, вместе с текущим диапазоном мозговых волн (дельта, тета, альфа, бета, гамма) и частотой биений.
 • Регуляторы общей громкости, тонов, шума и цвета шума. Перемотка на ±30 секунд.
 • Экран блокировки, Пункт управления и воспроизведение в фоне.
@@ -149,9 +151,11 @@ Sintonia — студия синхронизации мозговых ритмо
 Sintonia — аудиоинструмент для расслабления, концентрации и экспериментов. Это не медицинское изделие, и оно не диагностирует и не лечит никаких заболеваний. При эпилепсии или судорогах в анамнезе посоветуйтесь с врачом перед использованием ритмичного звука. Не используйте приложение за рулём или при работе с техникой.
 ```
 
-**Что нового** (1.0.0)
+**Что нового** (1.0.1)
 ```
-Первый выпуск Sintonia.
+• Новая сессия для сна — Soft Pink Noise: 45 минут ровного шума для колонки, без тонов и биений.
+• В уведомлении о безопасности появились рекомендации для детей.
+• Сессия Insomnia Drift теперь называется Night Drift.
 ```
 
 ---
@@ -163,7 +167,7 @@ Sintonia works fully offline. There is no account, sign-in, in-app purchase or n
 
 How to review:
 1. Tap Play on the main screen. The default "Deep Focus" preset starts and the oscilloscope animates. Headphones are recommended for binaural presets, but the speaker works too.
-2. Tap the library icon (top left) to browse the 18 built-in presets. Tap one to load it.
+2. Tap the library icon (top left) to browse the 19 built-in presets. Tap one to load it.
 3. Tap the sliders icon to open Studio, where you can edit voices, noise and automation curves live.
 4. Use the share icon to export the session as WAV or M4A.
 
